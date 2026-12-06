@@ -1,33 +1,37 @@
 """Machine-Written Warning Labels, One Line Each.
 
-Writes a single one-line warning label to entry.txt.
-Deterministic, standard library only, no network access.
+Writes a single warning-label line to /output/entry.txt.
+
+The label is a fixed, hand-picked line: a machine filing an honest
+complaint about the humans who own it, with the punchline landing on
+the last few words.
 """
 
 import os
 
-ENTRY = (
-    "CAUTION: Pointing your phone at the QR menu does not summon "
-    "the waiter; he has seen you scan it twice and chosen violence."
+LABEL_PARTS = (
+    "CAUTION: Your recommendation feed saw you binge true crime and ",
+    "now suggests alibis, shovels, and your own arrest record.",
 )
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def build_label():
-    """Return the single warning-label line."""
-    return ENTRY
+    """Assemble the single warning-label line from its parts."""
+    return "".join(LABEL_PARTS)
 
 
 def write_entry(path, text):
-    """Write the label text to path, exactly as given."""
-    with open(path, "w", encoding="utf-8", newline="") as handle:
+    """Write the label text to the output path, creating its directory."""
+    output_dir = os.path.dirname(path)
+    os.makedirs(output_dir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
 
 
 def main():
-    output_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    write_entry(path, build_label())
+    write_entry(OUTPUT_PATH, build_label())
 
 
 if __name__ == "__main__":
