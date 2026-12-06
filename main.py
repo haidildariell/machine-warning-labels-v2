@@ -12,12 +12,22 @@ ENTRY = (
 )
 
 
+def build_label():
+    """Return the single warning-label line."""
+    return ENTRY
+
+
+def write_entry(path, text):
+    """Write the label text to path, exactly as given."""
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
+
+
 def main():
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+    write_entry(path, build_label())
 
 
 if __name__ == "__main__":
